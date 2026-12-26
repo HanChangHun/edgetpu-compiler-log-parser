@@ -1,7 +1,8 @@
 import os
-import unittest
-
 import subprocess
+import unittest
+from tempfile import TemporaryDirectory
+
 from edgetpu_compiler_log_parser import EdgeTPUCompilerLogParser
 
 
