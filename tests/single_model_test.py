@@ -1,32 +1,23 @@
-import unittest
-
+import os
 import subprocess
+import unittest
+from tempfile import TemporaryDirectory
+
 from edgetpu_compiler_log_parser import EdgeTPUCompilerLogParser
-from pprint import pprint
 
 
+@unittest.skipUnless(
+    os.environ.get("RUN_EDGETPU_COMPILER_TESTS") == "1",
+    "Requires edgetpu_compiler and local TFLite models",
+)
 class TestSingleModel(unittest.TestCase):
-    @classmethod
-    def setUpClass(cls):
-        super(TestSingleModel, cls).setUpClass()
-
-    @classmethod
-    def tearDownClass(cls):
-        super(TestSingleModel, cls).tearDownClass()
-
-    def setUp(self):
-        pass
-
-    def tearDown(self):
-        pass
-
     def test(self):
         model_path = "tests/model/mobilenet_v2_1.0_224_inat_bird_quant.tflite"
-        cmd = f"edgetpu_compiler -a -o tests/model/compiled {model_path}"
-        result = subprocess.check_output(cmd, shell=True)
-
-        log_parser = EdgeTPUCompilerLogParser(result)
-        pprint(log_parser.get_compiled_infos())
+        models = [model_path]
+        with TemporaryDirectory() as out_dir:
+            result = subprocess.check_output(["edgetpu_compiler", "-a", "-o", out_dir, *models])
+            parsed = EdgeTPUCompilerLogParser(result).get_compiled_infos()
+        self.assertEqual([info["input_model"] for info in parsed], models)
 
 
 if __name__ == "__main__":

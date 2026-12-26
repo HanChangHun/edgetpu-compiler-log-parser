@@ -52,13 +52,16 @@ if __name__ == "__main__":
 python3 tests/example.py
 ```
 
-`get_compiled_infos()` returns a list of per-model records. The earlier
-output below used a wrapper object with a `compiled_info` field.
+`EdgeTPUCompilerLogParser` accepts text or UTF-8 bytes. `get_compiled_infos()`
+returns the records in compiler order, including repeated input models.
+All sizes and `get_executable_space()` are in KiB. Executable space is 8192 KiB
+minus the sum of the models' on-chip usage and the last model's remaining space.
+The full `log_parser.compile_infos` dictionary looks like this.
 
 ```json
 {
   "compile_time": "2037ms",
-  "compiled_info": [
+  "compiled_infos": [
     {
       "input_model": "tests/model/efficientnet-edgetpu-M_quant.tflite",
       "input_size": 7639.04,
@@ -84,6 +87,20 @@ output below used a wrapper object with a `compiled_info` field.
       "total_num_of_operations": 66
     }
   ],
-  "compiler_version": "16.0.384591198"
+  "compiler_version": "16.0.384591198",
+  "executable_space": 604.16
 }
 ```
+
+The parser expects the compiler version, a successful compilation time, and
+at least one `Input model` section. Every model needs its on-chip usage and
+the last model needs the remaining space. Other fields are included when
+present. Malformed values and missing required fields raise `ValueError`.
+Unsupported size units raise `RuntimeError`. Supported units are B, KiB and MiB.
+
+## Tests
+
+Run `python -B -m pytest -p no:cacheprovider` from the project root for the
+offline tests. To include the original compiler integration tests, set
+`RUN_EDGETPU_COMPILER_TESTS=1` with the compiler installed, the local models
+listed in `tests/*_model_test.py` in place, and `tests/model/compiled/` available.
