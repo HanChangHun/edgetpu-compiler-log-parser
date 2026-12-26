@@ -21,7 +21,11 @@ python3 -m pip install --upgrade --user \
     edgetpu_compiler_log_parser
 ```
 
-## example
+## Example
+
+The example requires `edgetpu_compiler` and two local TFLite models.
+Place them at the paths below and create `tests/model/compiled/` before running
+[the example](tests/example.py). The repository does not include the models.
 
 ```python
 # tests/example.py
@@ -34,19 +38,22 @@ model_path_1 = "tests/model/efficientnet-edgetpu-M_quant.tflite"
 model_path_2 = "tests/model/efficientnet-edgetpu-S_quant.tflite"
 
 if __name__ == "__main__":
-    cmd = "edgetpu_compiler "
+    cmd = "edgetpu_compiler -a -o tests/model/compiled "
     cmd += model_path_1 + " "
     cmd += model_path_2 + " "
 
     output = subprocess.check_output(cmd, shell=True)
 
     log_parser = EdgeTPUCompilerLogParser(output)
-    pprint(log_parser.get_compile_infos())
+    pprint(log_parser.get_compiled_infos())
 ```
 
 ```sh
 python3 tests/example.py
 ```
+
+`get_compiled_infos()` returns a list of per-model records. The earlier
+output below used a wrapper object with a `compiled_info` field.
 
 ```json
 {

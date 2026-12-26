@@ -18,9 +18,9 @@ classifiers = [
 dependencies = []
 
 [project.urls]
-Homepage = "https://github.com/HanChangHun/EdgeTPU-Compiler-Log-Parser"
-Repository = "https://github.com/HanChangHun/EdgeTPU-Compiler-Log-Parser"
-Issues = "https://github.com/HanChangHun/EdgeTPU-Compiler-Log-Parser/issues"
+Homepage = "https://github.com/HanChangHun/edgetpu-compiler-log-parser"
+Repository = "https://github.com/HanChangHun/edgetpu-compiler-log-parser"
+Issues = "https://github.com/HanChangHun/edgetpu-compiler-log-parser/issues"
 
 [dependency-groups]
 dev = ["pytest>=7.0", "build>=1.1.1", "twine>=4.0.2"]

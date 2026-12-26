@@ -250,7 +250,7 @@ wheels = [
 
 [[package]]
 name = "edgetpu-compiler-log-parser"
-version = "0.1.6"
+version = "0.1.7"
 source = { editable = "." }
 dependencies = [
     { name = "build", version = "1.1.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.8'" },
